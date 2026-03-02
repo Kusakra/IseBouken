@@ -1,0 +1,192 @@
+.content{
+    width:100%;
+    position: absolute;
+    top: 50px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display:flex;
+    justify-content:space-evenly;
+    align-items:center;
+}
+
+/* 左侧装备图 */
+.equip-image-box{
+    flex:0 0 35%;
+    aspect-ratio: 1;
+    background:white;
+    border:1px solid #333;
+    display:flex;
+    align-self:center;
+
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+}
+
+/* 右侧信息 */
+.info-box{
+    flex:0 0 40%;
+    height:80%;
+    display:flex;
+    flex-direction:column;
+    justify-content: space-between;
+}
+
+/* 等级框 */
+.level-box{
+    flex: 0 0 25%;
+    background:white;
+    border:1px solid #333;
+    padding: 10px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+.level-row{
+    display: flex;
+    font-size:18px;
+}
+.level-bar{
+    min-width: 100%;
+    max-width:100%;
+    height:10px;
+    background:#ddd;
+    margin-top:5px;
+    position:relative;
+}
+/* 经验条 */
+.level-bar-fill{
+    height:100%;
+    background:#df7a34;
+}
+
+/* 属性 */
+.info-block{
+    background:white;
+    border:1px solid #333;
+    padding:10px;
+}
+.info-title{
+    font-size:44px;
+    color: #a1a1a1;
+    text-shadow:0 0 10px #a1a1a1;
+    font-style:italic;
+    text-align:center;
+}
+.info-title.rare {
+    color: lightseagreen;
+    text-shadow:0 0 10px lightseagreen;
+}
+.info-title.precious {
+    color: blue;
+    text-shadow:0 0 15px blue;
+}
+.info-title.epic {
+    color: rebeccapurple;
+    text-shadow:0 0 20px rebeccapurple;
+}
+.info-title.legendary {
+    color: darkorange;
+    text-shadow:0 0 25px darkorange;
+}
+
+.info-text{
+    font-size:20px;
+    line-height:30px;
+    display: flex;
+    flex-direction:column;
+}
+.info-entry{
+    display:flex;
+}
+.info-fixed{
+    display:flex;
+    flex:1;
+}
+.info-lv{
+    display:flex;
+    flex:1;
+}
+.info-lv.hidden{
+    display:none;
+}
+
+.upgrade{
+    margin-top:10px;
+    background:#315ea8;
+    color:white;
+    border:none;
+    padding:6px 16px;
+}
+.upgrade:hover{
+    cursor:pointer;
+}
+
+.upgrade-box{
+    position:absolute;
+    top:10%;
+    left:40%;
+    width:130px;
+    background: rgba(100, 100, 100, 0.3);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    z-index:999;
+}
+
+.upgrade-box.hidden{
+    display:none;
+}
+
+.upgrade-close{
+    width:100%;
+    height:30px;
+    background: rgba(255, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items:center;
+}
+.upgrade-close:hover{
+    cursor:pointer;
+}
+
+.upgrade-piece{
+    height:100px;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+}
+.upgrade-item{
+    width:100%;
+    height:70px;
+    display:flex;
+    align-items:center;
+}
+.upgrade-button{
+    height:100%;
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background-color:white;
+    border:1px solid black;
+    font-size:32px;
+}
+.upgrade-button:hover{
+    cursor:pointer;
+}
+.upgrade-img{
+    height:100%;
+    flex:3;
+    background-color:rgba(0, 255, 255, 0.75);
+    border:1px solid black;
+}
+.upgrade-num{
+    background-color:rgba(0, 255, 255, 0.75);
+    border:1px solid black;
+    font-size:22px;
+    display: flex;
+    justify-content:center;
+}

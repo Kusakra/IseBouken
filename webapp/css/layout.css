@@ -1,0 +1,99 @@
+/* 通用页面结构布局*/
+
+/* 顶部菜单栏 */
+.top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #89a6d0;
+    color: white;
+    padding: 10px 12px;
+    height: 50px;
+    box-sizing: border-box;
+    opacity: .8;
+}
+
+/* 顶部菜单栏按钮 */
+.top-left button, .top-right button {
+    background-color: #315ea8;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    margin-right: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.top-bar .btn-small {
+    font-size: 14px;
+    padding: 5px 10px;
+    background-color: #4a6fa3;
+    color: white;
+    border-radius: 4px;
+}
+
+/* 底部导航栏 */
+.bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+
+    background-color: #f9c9ac;
+    height: 50px;
+    opacity: .8;
+}
+
+.bottom-bar button {
+    flex: 1;
+    background: none;
+    border: solid;
+    font-size: 18px;
+    cursor: pointer;
+    color: #333;
+}
+
+/* 通用面板布局 */
+.panel {
+    background-color: #7b9cc7;
+    border-radius: 10px;
+    padding: 30px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+/* 装备网格布局 */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+    justify-items: center;
+    align-items: start;
+}
+
+.grid-item {
+    width: 150px;
+    background-color: white;
+    border: 2px solid #4a6fa3;
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.grid-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.grid-item .item-name {
+    background-color: #4a6fa3;
+    color: white;
+    padding: 5px 0;
+    font-size: 16px;
+}

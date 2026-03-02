@@ -1,0 +1,41 @@
+/*蓝橙主题风格*/
+
+.bg-blue {
+    background-color: #7b9cc7;
+}
+
+.bg-lightblue {
+    background-color: #a3c5f5;
+}
+
+.bg-orange {
+    background-color: #f58c36;
+    color: white;
+}
+
+.btn-blue {
+    background-color: #a3c5f5;
+    color: white;
+}
+
+.btn-orange {
+    background-color: #f58c36;
+    color: white;
+}
+
+.btn-small {
+    background-color: #4a6fa3;
+    color: white;
+}
+
+/* 轻微阴影 */
+.shadow {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 圆角卡片 */
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}

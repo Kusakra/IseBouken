@@ -1,0 +1,94 @@
+
+/* 装备网格 */
+.equipment-grid {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    right: 2px;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: max-content;
+    grid-row-gap: 20px;
+    grid-gap: 20px;
+    justify-items: center;
+    align-items: start;
+
+    overflow-y: auto;
+}
+
+.equipment-grid::-webkit-scrollbar {
+    background-color: transparent;
+    width: 8px;
+}
+
+.equipment-grid::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 255,255, .6);
+    border-radius: 8px;
+}
+
+.equipment-grid::-webkit-scrollbar-button {
+    height: 0;
+    width: 0;
+}
+
+.equipment-item {
+    color: white;
+    background-color: white;
+    width: 150px;
+    height: 180px;
+    border: 2px solid white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.equipment-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.equipment-item.rare {
+    border: 2px solid lightseagreen;
+    color: lightseagreen;
+}
+
+.equipment-item.precious {
+    border: 2px solid blue;
+    color: blue;
+}
+.equipment-item.epic {
+    border: 2px solid rebeccapurple;
+    color: rebeccapurple;
+}
+.equipment-item.legendary {
+    border: 2px solid darkorange;
+    color: darkorange;
+}
+.equipment-item:hover {
+    cursor: pointer;
+    animation: spread 0.2s ease-in forwards;
+}
+
+.equipment-item .equipment-name {
+    color: black;
+}
+
+.equipment-name {
+    height: 30px;
+    padding: 5px 0;
+    font-size: 16px;
+}
+
+@keyframes spread {
+    0% {
+        box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 20px 10px currentColor;
+    }
+}

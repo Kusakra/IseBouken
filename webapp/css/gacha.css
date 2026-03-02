@@ -1,0 +1,119 @@
+.gacha {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.gacha-area {
+    position: relative;
+    height: 100%;
+    width: 70%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.gacha-button {
+    flex: 0 0 9%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.gacha-button button {
+    background-color: #315ea8;
+    flex: 0 0 40%;
+    min-width: 150px;
+    border: none;
+    color: white;
+    font-size: 18px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+#popup {
+    position: absolute;
+    top: 15%;
+    height: 47.5%;
+    justify-self: center;
+    display: none;
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+}
+
+#popup #equipImg {
+    height: 100%;
+    width: auto;
+    display: block;
+    margin-bottom: 20px;
+    border: 1px solid grey;
+}
+
+#popup #equipName {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+#popup #equipDesc {
+    font-size: 20px;
+    color: rgba(37, 37, 37, 0.8);
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.rarity-legendary-text {
+    color: rgba(255, 0, 0, 0.6);
+    text-shadow: 0 0 10px rgba(255,100,0,0.9),
+    0 0 18px rgba(255,180,60,0.7);
+}
+.rarity-epic-text {
+    color: #c468ff;
+    text-shadow: 0 0 10px rgba(210,140,255,0.9);
+}
+.rarity-precious-text {
+    color: #002ddc;
+    text-shadow: 0 0 10px rgba(0, 40, 255, 0.7);
+}
+.rarity-rare-text {
+    color: #6bb8ff;
+    text-shadow: 0 0 10px rgba(110,180,255,0.7);
+}
+.rarity-normal-text {
+    color: #5e5e5e;
+    text-shadow: 0 0 6px rgba(136, 136, 136, 0.4);
+}
+
+/* --- 抽卡背景光扩散 --- */
+.pop-anim {
+    animation: popSpread 0.8s ease-out forwards;
+}
+
+@keyframes popSpread {
+    0%   { backdrop-filter: brightness(0.3) blur(2px); opacity: 0; }
+    50%  { backdrop-filter: brightness(1.8) blur(6px); opacity: 1; }
+    100% { backdrop-filter: brightness(1.1) blur(3px); opacity: 1; }
+}
+
+/* --- 稀有度光效 --- */
+.rarity-normal    { box-shadow: 0 0 30px rgba(120,120,120,0.7); }
+.rarity-rare      { box-shadow: 0 0 40px rgba(0,255,255,0.8); }
+.rarity-precious  { box-shadow: 0 0 40px rgba(0,0,255,0.8); }
+.rarity-epic      { box-shadow: 0 0 50px rgba(128,0,128,0.9); }
+.rarity-legendary { box-shadow: 0 0 60px rgba(255,0,0,1); }
+
+/* --- 卡片出现动画 --- */
+.popup-appear {
+    animation: popupIn 0.5s ease-out forwards;
+    transform-origin: center;
+}
+
+@keyframes popupIn {
+    0%   { transform: scale(0.4); opacity: 0; }
+    60%  { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); }
+}
