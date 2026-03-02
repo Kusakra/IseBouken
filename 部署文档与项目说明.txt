@@ -1,0 +1,43 @@
+简略步骤：
+（1）下载tomcat，将 IseBouken.war 放到webapps目录。
+（2）下载postgreSQL，在postgreSQL中执行 create.txt 中的代码。
+（3）下载JDK-24.0.2，设置 JAVA_HOME 环境变量，向 Path 中添加变量 %JAVA_HOME%\bin。
+（4）运行tomcat目录/bin/startup.bat
+（5）进入主页 -> http://localhost:8080/IseBouken/
+
+
+详细步骤：
+1.下载tomcat压缩包，解压至任意目录均可。
+	使用此链接以下载11.0.11版本（我使用该版本）-> https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.11/bin/apache-tomcat-11.0.11.zip
+	若链接失效请转到主页 -> https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.11/bin/
+	或者 -> https://tomcat.apache.org/download-11.cgi
+
+2.将项目中的 IseBouken.war 文件放到 tomcat目录/webapps里
+
+3.下载安装postgreSQL
+	※注意：安装时一直点击Next即可，不要修改任何设置，将密码设置为123456，端口默认5432不要修改。
+	使用此链接以下载最新版postgreSQL（我使用10.7但官方已没有下载链接）-> https://get.enterprisedb.com/postgresql/postgresql-18.1-1-windows-x64.exe
+	或者 -> https://www.enterprisedb.com/downloads/postgres-postgresql-downloads
+
+4.打开 C:\Program Files\PostgreSQL\18\pgAdmin 4\runtime（如果你没有改变安装路径），运行pgAdmin4.exe，输入密码123456登录系统。
+	双击左侧Servers，在PostgreSQL 18里，右键Databases，create - database，输入IseBouken，点击Save。
+	然后在Databases中可以看到多出了IseBouken，右键IseBouken - Query Tool，将项目中的 create.txt 中所有内容复制到Query Tool中，点击键盘F5执行。
+
+5.下载JDK-24.0.2压缩包，解压至任意目录。
+	使用此链接以下载 -> https://download.java.net/java/GA/jdk24.0.2/fdc5d0102fe0414db21410ad5834341f/12/GPL/openjdk-24.0.2_windows-x64_bin.zip
+	或者 -> https://jdk.java.net/archive/
+
+6.右键开始键 - 设置 - 系统 - 系统信息 - 高级系统设置 - 环境变量，然后
+	（1）在下方系统变量，新建 -> 变量名：JAVA_HOME，变量值：JDK24目录（如 C:\Users\18285\Downloads\openjdk-24.0.2_windows-x64_bin\jdk-24.0.2）
+	（2）在下方系统变量，找到Path，双击Path编辑环境变量，点击右上角新建，输入 -> %JAVA_HOME%\bin，点击确认，确认，确认。
+
+7.点击运行tomcat目录/bin里的startup.bat
+
+8.进入主页 -> http://localhost:8080/IseBouken/
+
+
+其他说明：
+（1）项目代码可以解压 IseBouken.war 查看。
+（2）项目中图片均使用AI生成。
+（3）项目中装备大部分数据使用AI生成。
+（4）杂项中包含在完成项目中产生的其他文件，与作业内容有关但可有可无，与项目部署和项目报告无关。

@@ -1,0 +1,139 @@
+-- 6.2.1 账号表
+create table Accounts (
+    aid char(16) primary key,
+    aname char(20) not null,
+    apassword char(20) not null,
+    rtime timestamp default now()
+);
+
+-- 6.2.2(1) 角色基础信息
+create table Characters (
+    cid int primary key,
+    cname char(20) not null,
+    clevel int not null check (clevel between 1 and 60),
+    cexp int not null check (cexp >= 0),
+    aid char(16) references accounts(aid),
+    sname char(20),
+    oname char(20),
+    ctime timestamp default now()
+);
+
+-- 6.2.3 服务器-- @已删除
+create table Servers (
+    sname char(20) primary key,
+    sstime timestamp default now(),
+    sstatus char(20) not null
+);
+
+-- 6.2.6(1) 角色装备
+-- eid根据时间戳生成
+create table Equipments (
+    eid bigint primary key,
+    cid int references characters(cid),
+    tid int,
+    elevel int not null check (elevel between 1 and 20),
+    eexp int not null check (eexp >= 0)
+);
+
+-- 6.2.7 物品与素材
+create table Items (
+	cid int references characters(cid),
+	coin int not null check (coin >= 0),
+	diamond int not null check (diamond >= 0),
+	mat_1 int not null check (mat_1 >= 0),
+	mat_2 int not null check (mat_2 >= 0),
+	mat_3 int not null check (mat_3 >= 0)
+);
+
+create sequence character_seq start with 100001 increment by 1;
+
+
+
+-- 检查账号是否存在
+create or replace function check_account_isexist(_Aid char(20))
+returns boolean as $$
+begin
+	return exists(
+		select 1 from Accounts where Aid = _Aid
+	);
+end;
+$$ language plpgsql;
+
+-- 检查角色是否存在
+create or replace function check_character_isexist(_Cid int)
+returns boolean as $$
+begin
+	return exists(
+		select 1 from Characters where Cid = _Cid
+	);
+end;
+$$ language plpgsql;
+
+-- 检查服务器是否存在 -- @ 已删除
+create or replace function check_server_isexist(_Sname char(20))
+returns boolean as $$
+begin
+	return exists(
+		select 1 from Servers where Sname = _Sname
+	);
+end;
+$$ language plpgsql;
+
+-- 创建账号
+create or replace function newAccount(_Aid char(16), _Aname char(20), _Apassword char(20))
+returns void as $$
+begin
+	-- 检查是否存在账号名
+	if check_account_isexist(_Aid) then
+		raise exception '账号名 % 已存在！', _Aid;
+	end if;
+	
+	-- 检查账号名是否合法
+	if _Aid !~ '^[A-Za-z0-9]{4,16}$' then
+		raise exception '账户名不合法：必须只包含字母和数字，且长度在4-16位。';
+	end if;
+	
+	-- 检查密码是否合法
+	if _Apassword !~ '^[A-Za-z0-9]{6,20}$' then
+		raise exception '密码不合法：必须只包含字母和数字，且长度在6-20位。';
+	end if;
+	
+	-- 检查昵称是否合法
+	if not (length(_Aname) between 1 and 20) then
+		raise exception '昵称不合法：长度需在1-20位（1个汉字占2位）。';
+	end if;
+	
+	insert into Accounts values (_Aid, _Aname, _Apassword);
+	raise notice '创建账号：ID %，昵称 %', _Aid, _Aname;
+end;
+$$ language plpgsql;
+
+-- 创建角色 -- @ 已删除
+create or replace function newCharacter(_Aid char(20), _Sname char(20), _Cname char(20))
+returns void as $$
+declare
+	_Cid int;
+begin
+	-- 检查账号是否存在
+	if not check_account_isexist(_Aid) then
+		raise exception '账号 % 不存在！', _Aid;
+	end if;
+	
+	-- 检查服务器
+	if not check_server_isexist(_Sname) then
+		raise exception '服务器 % 不存在！', _Sname;
+	end if;
+	
+	-- 生成角色ID
+	_Cid := nextval('character_seq');
+	
+	insert into Characters values (_Cid, _Cname, 1, 0, _Aid, _Sname, null);
+	insert into Items values (_Cid, 0, 0, 0, 0, 0);
+	raise notice '创建角色：ID %，昵称 %', _Cid, _Cname;
+end;
+$$ language plpgsql;
+
+
+-- 服务器
+insert into Servers(sname, sstatus) values
+('本地主机', '正常')
